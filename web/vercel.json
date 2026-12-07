@@ -3,8 +3,7 @@
   "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "cleanUrls": true,
-  "rewrites": [{ "source": "/en", "destination": "/index.html" }, { "source": "/en/(.*)", "destination": "/index.html" }],
+  "rewrites": [{ "source": "/en", "destination": "/" }, { "source": "/en/(.*)", "destination": "/" }],
   "headers": [
     {
       "source": "/assets/(.*)",

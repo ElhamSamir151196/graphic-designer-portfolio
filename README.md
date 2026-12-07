@@ -1,5 +1,12 @@
 # Book Design: React + Sanity CMS
 
+| | URL |
+|---|---|
+| Website (Vercel) | https://graphic-designer-portfolio-chi-six.vercel.app (English: `/en`) |
+| Studio (editing, login required) | https://graphic-designer-portfolio.sanity.studio |
+
+Vercel project `graphic-designer-portfolio`, **Root Directory = `web`**, env vars set for Production/Preview/Development.
+
 ```
 React with CMS/
 ├─ web/      React (Vite + TS) public site. Read-only, no token.
@@ -113,8 +120,8 @@ One page, two languages:
 - The contact form **stores nothing**. It opens WhatsApp or the visitor's email app with a pre-filled message.
 - Empty categories are hidden from the filter automatically.
 
-**Hosting:** `/en` must serve `index.html` (SPA fallback). On Netlify add `/* /index.html 200` to `public/_redirects`;
-on Vercel add a rewrite of `/en` → `/index.html` in `vercel.json`. Then add the production domain to CORS (section 2).
+**Hosting:** `/en` must serve the same page. `web/vercel.json` rewrites `/en` → `/`
+(don't turn on `cleanUrls` there: it breaks that rewrite). When you add a custom domain, also add it to CORS (section 2).
 
 **Content changes** appear after a page reload; with the CDN on, allow up to ~1 minute.
 
