@@ -1,0 +1,20 @@
+# Dependencies & builds
+node_modules/
+dist/
+.sanity/
+.vercel/
+
+# Environment files (keep only the .example templates)
+.env
+.env.*
+!.env.example
+*.local
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# TypeScript build cache
+*.tsbuildinfo

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="520" viewBox="0 0 800 520">
+            <defs>
+              <pattern id="bpGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+                <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#1A1C1E" stroke-opacity="0.07" stroke-width="1"/>
+              </pattern>
+            </defs>
+            <rect width="800" height="520" fill="#F6F3EB"/>
+            <rect width="800" height="520" fill="url(#bpGrid)"/>
+            <rect x="28" y="28" width="744" height="464" rx="20" fill="none" stroke="#1A1C1E" stroke-opacity="0.22" stroke-width="2" stroke-dasharray="10 8"/>
+            <rect x="52" y="52" width="160" height="36" rx="18" fill="#176B6E"/>
+            <text x="132" y="75" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="800" fill="#FFFFFF">A4 LANDSCAPE</text>
+            <text x="744" y="76" text-anchor="end" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700" fill="#5A6068">BOOK DESIGN • A4-LANDSCAPE</text>
+            <rect x="250" y="140" width="300" height="190" rx="16" fill="#FCFBF7" stroke="#1A1C1E" stroke-opacity="0.18" stroke-width="2"/>
+            <line x1="400" y1="140" x2="400" y2="330" stroke="#1A1C1E" stroke-opacity="0.16" stroke-width="2"/>
+            <rect x="275" y="166" width="100" height="14" rx="7" fill="#176B6E" fill-opacity="0.85"/>
+            <rect x="275" y="192" width="100" height="8" rx="4" fill="#1A1C1E" fill-opacity="0.15"/>
+            <rect x="275" y="208" width="84" height="8" rx="4" fill="#1A1C1E" fill-opacity="0.15"/>
+            <rect x="275" y="232" width="100" height="72" rx="8" fill="#F5D55D" fill-opacity="0.35"/>
+            <rect x="425" y="166" width="100" height="14" rx="7" fill="#1A1C1E" fill-opacity="0.8"/>
+            <rect x="425" y="192" width="100" height="8" rx="4" fill="#1A1C1E" fill-opacity="0.15"/>
+            <rect x="425" y="208" width="90" height="8" rx="4" fill="#1A1C1E" fill-opacity="0.15"/>
+            <rect x="425" y="232" width="100" height="72" rx="8" fill="#CFE4FA" fill-opacity="0.5"/>
+            <text x="400" y="382" text-anchor="middle" font-family="Cairo, sans-serif" font-size="24" font-weight="900" fill="#1A1C1E">بوسترات تاريخ A4 بالعرض</text>
+            <text x="400" y="416" text-anchor="middle" font-family="Cairo, sans-serif" font-size="15" font-weight="700" fill="#5A6068">مساحة جاهزة لرفع صور صفحاتك الحقيقية من لوحة التحكم أو المعاينة</text>
+          </svg>

@@ -1,0 +1,162 @@
+@import 'tailwindcss';
+
+/* Design tokens taken from the original HTML design */
+@theme {
+  --color-ink: rgb(26 28 30);
+  --color-cream: rgb(246 243 235);
+  --color-paper: rgb(252 251 247);
+  --color-crimson: rgb(217 56 41);
+  --color-mustard: rgb(245 213 93);
+  --color-mustard-hover: #ebd046;
+  --color-muted: rgb(90 96 104);
+  --color-tealPrint: rgb(23 107 110);
+  --color-skyNote: rgb(207 228 250);
+  --color-pinkNote: rgb(250 212 223);
+  --color-whatsapp: #208a4e;
+  --color-whatsapp-hover: #196e3e;
+
+  --font-sans: Cairo, Tajawal, sans-serif;
+  --font-display: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+  --font-en: 'Plus Jakarta Sans', 'Space Grotesk', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+html:lang(en) body {
+  font-family: 'Plus Jakarta Sans', Cairo, sans-serif;
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  overflow-x: hidden;
+}
+
+@layer components {
+  .grid-paper {
+    background-color: var(--color-cream);
+    background-image:
+      linear-gradient(to right, rgb(26 28 30 / 0.06) 1px, transparent 1px),
+      linear-gradient(rgb(26 28 30 / 0.06) 1px, transparent 1px);
+    background-size: 26px 26px;
+  }
+
+  .scrap-card {
+    background-color: var(--color-paper);
+    border: 1.5px solid rgb(26 28 30 / 0.14);
+    box-shadow:
+      rgb(26 28 30 / 0.13) 0 12px 26px -8px,
+      rgb(26 28 30 / 0.06) 0 3px 8px,
+      rgb(255 255 255 / 0.95) 0 1px 0 inset;
+    transition:
+      transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.25s;
+  }
+  .scrap-card:hover {
+    box-shadow:
+      rgb(26 28 30 / 0.2) 0 20px 34px -10px,
+      rgb(26 28 30 / 0.08) 0 6px 14px,
+      rgb(255 255 255 / 0.98) 0 1px 0 inset;
+  }
+
+  .washi-tape {
+    position: absolute;
+    background-color: rgb(245 213 93 / 0.72);
+    background-image: repeating-linear-gradient(-45deg, rgb(255 255 255 / 0.3), rgb(255 255 255 / 0.3) 5px, transparent 5px, transparent 10px);
+    box-shadow: rgb(26 28 30 / 0.14) 0 2px 5px;
+    pointer-events: none;
+    z-index: 15;
+  }
+
+  .red-pin {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    border-radius: 9999px;
+    background: radial-gradient(circle at 35% 35%, rgb(255 107 91), rgb(217 56 41) 65%, rgb(143 29 19) 100%);
+    box-shadow: rgb(26 28 30 / 0.32) 0 4px 6px;
+    pointer-events: none;
+    z-index: 16;
+  }
+
+  .scallop-card {
+    position: relative;
+    padding-bottom: 28px;
+  }
+  .scallop-card::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -10px;
+    height: 12px;
+    background-image: radial-gradient(circle at 12px 0, var(--card-bg, #fcfbf7) 10px, transparent 10.5px);
+    background-size: 24px 12px;
+    background-repeat: repeat-x;
+  }
+
+  .legal-pad {
+    background-color: rgb(255 253 245);
+    background-image:
+      linear-gradient(to left, rgb(217 56 41 / 0.25) 1.5px, transparent 1.5px),
+      repeating-linear-gradient(transparent 0, transparent 31px, rgb(23 107 110 / 0.16) 32px);
+    background-position:
+      right 28px top 0,
+      0 14px;
+    background-repeat: no-repeat, repeat;
+  }
+  html[dir='ltr'] .legal-pad {
+    background-image:
+      linear-gradient(to right, rgb(217 56 41 / 0.25) 1.5px, transparent 1.5px),
+      repeating-linear-gradient(transparent 0, transparent 31px, rgb(23 107 110 / 0.16) 32px);
+    background-position:
+      left 28px top 0,
+      0 14px;
+  }
+
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 28s linear infinite;
+  }
+  .marquee-track:hover {
+    animation-play-state: paused;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+html[dir='rtl'] .marquee-track {
+  animation-name: marquee-rtl;
+}
+@keyframes marquee-rtl {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee-track {
+    animation: none;
+  }
+}
