@@ -49,13 +49,17 @@ Go to **sanity.io/manage → your project → API → CORS origins → Add CORS 
 | `http://localhost:3333` | ✅ **Yes** | Local Studio (needs login cookies) |
 | `https://<your-domain>` | ❌ No | Production site, e.g. `https://bookdesign.com` |
 | `https://www.<your-domain>` | ❌ No | Only if you serve the `www` variant too |
-| `https://<host>.sanity.studio` | ✅ Yes | Added automatically by `npm run deploy` |
+| `https://<host>.sanity.studio` | ✅ Yes | Hosted Studio (add it yourself if `deploy` didn't) |
+| `https://graphic-designer-portfolio-*-elhamsamir151196s-projects.vercel.app` | ❌ No | Every per-deployment / branch URL of this Vercel project |
+
+Current list: `localhost:3333`, `localhost:5173`, `graphic-designer-portfolio.sanity.studio`,
+`graphic-designer-portfolio-chi-six.vercel.app`, and the scoped Vercel wildcard above.
 
 Rules of thumb:
 - Exact scheme + host + port, **no trailing slash, no paths**.
 - Turn on **Allow credentials** only for Studio origins. The public site never sends credentials.
-- Avoid wildcards like `https://*.vercel.app`: they would let anyone's preview deploy read with credentials.
-  If you need preview URLs, add specific ones without credentials.
+- Never use a broad wildcard like `https://*.vercel.app` (that's every Vercel site in the world).
+  A wildcard scoped to this project's prefix and team suffix, **without credentials**, is fine for public read data.
 
 Or with the CLI (from `studio/`, after `npx sanity login`):
 
